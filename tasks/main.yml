@@ -210,7 +210,7 @@
 - name: Configure Elasticsearch index mappings
   template:
     src: mappings.yaml.j2
-    dest: /etc/koha/sites/{{ koha_instance_name }}/mappings.yaml
+    dest: "{{ koha_index_mappings }}"
     owner: root
     group: "{{ koha_instance_name }}-koha"
     mode: u=rw,g=r
@@ -220,7 +220,7 @@
 - name: Configure Elasticsearch index config
   template:
     src: index_config.yaml.j2
-    dest: /etc/koha/sites/{{ koha_instance_name }}/index_config.yaml
+    dest: "{{ koha_index_config }}"
     owner: root
     group: "{{ koha_instance_name }}-koha"
     mode: u=rw,g=r
@@ -230,7 +230,7 @@
 - name: Configure Elasticsearch field config
   template:
     src: field_config.yaml.j2
-    dest: /etc/koha/sites/{{ koha_instance_name }}/field_config.yaml
+    dest: "{{ koha_field_config }}"
     owner: root
     group: "{{ koha_instance_name }}-koha"
     mode: u=rw,g=r
