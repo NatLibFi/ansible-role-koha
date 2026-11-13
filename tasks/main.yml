@@ -18,8 +18,8 @@
     state: absent
   register: koha_primary_legacy_repository
 
-# deb822_repository needs python3-debian on the host. A normal run installs it
-# (install_python_debian below); check mode cannot, so stop with a clear ask.
+# deb822_repository needs python3-debian on the host. Check mode cannot install
+# it, so stop there and point to a run that installs only this package.
 - name: Check python3-debian for deb822_repository
   ansible.builtin.command: dpkg-query -W -f=${Status} python3-debian
   register: koha_python_debian
@@ -32,10 +32,17 @@
   ansible.builtin.fail:
     msg: >-
       python3-debian is missing on {{ inventory_hostname }}; check mode cannot
-      install it. Run once without --check, or: apt install python3-debian
+      install it. Install only it: rerun the same playbook without --check and
+      with --tags python3-debian, then rerun --check.
   when:
     - ansible_check_mode
     - "'install ok installed' not in koha_python_debian.stdout | default('')"
+
+- name: Install python3-debian for deb822_repository
+  ansible.builtin.apt:
+    name: python3-debian
+    state: present
+  tags: python3-debian
 
 - name: Add primary repository
   ansible.builtin.deb822_repository:
