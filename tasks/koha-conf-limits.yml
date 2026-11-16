@@ -9,6 +9,16 @@
       total_running_reports_per_user_limit: "{{ koha_total_running_reports_per_user_limit }}"
       total_running_reports_per_instance_limit: "{{ koha_total_running_reports_per_instance_limit }}"
   block:
+    - name: Validate public Koha configuration settings
+      assert:
+        that:
+          - koha_conf_instances | length > 0
+          - (koha_conf_instances | select('match', '^[A-Za-z0-9_-]+$') | list | length) == (koha_conf_instances | length)
+          - (koha_conf_limits.values() | map('string') | select('match', '^[0-9]+$') | list | length) == 5
+          - koha_plack_workers | int >= 1
+        fail_msg: "Expected valid instance names and numeric Koha limits; no configuration was updated."
+        quiet: true
+
     - name: Show the requested Koha configuration policy
       debug:
         msg:
@@ -16,7 +26,7 @@
           limits: "{{ koha_conf_limits }}"
 
     - name: Update the selected XML settings without replacing instance configuration
-      community.general.xml:
+      koha_conf_xml:
         path: "{{ koha_conf_directory }}/{{ item.0 }}/koha-conf.xml"
         xpath: "/yazgfs/config/{{ item.1.key }}"
         value: "{{ item.1.value | string }}"
@@ -25,7 +35,6 @@
         pretty_print: false
       loop: "{{ koha_conf_instances | product(koha_conf_limits | dict2items) | list }}"
       loop_control:
-        label: "{{ item.0 }}/{{ item.1.key }}"
-      # XML errors and diffs can include credentials from the existing file.
-      no_log: true
+        label: "{{ item.0 }}/{{ item.1.key }}={{ item.1.value }}"
+      # The action exposes only numeric settings, never raw XML or module errors.
       diff: false

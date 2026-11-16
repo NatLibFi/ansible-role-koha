@@ -37,9 +37,11 @@ this maintenance entry point does not create instances or restart services.
 It is skipped during an ordinary untagged installation run.
 
 It requires `community.general.xml` on the controller and Python `lxml` on the
-target. Check mode predicts changes without writing. XML content and error
-details are censored because the files contain credentials; the requested
-non-secret policy is printed separately. Changed files have timestamped backups.
+target. Check mode predicts changes without writing. The action delegates XML editing to that module while returning only the
+field, numeric value and result. Per-instance loop labels remain visible; raw
+XML, diffs and private module errors are never forwarded to callbacks. Errors
+retain a safe line/column location when available. Changed files have
+timestamped backups.
 
 The full template and targeted update share role defaults: a 390-second report
 SQL timeout, one duplicate report per user, one total report per user, and one
@@ -53,3 +55,13 @@ ansible-playbook site.yml -i inventory --tags koha_conf --check
 ## License
 
 MIT
+
+For output-boundary regressions, use the Python environment that runs Ansible:
+
+```sh
+python -m unittest discover -s tests
+```
+
+The targeted task validates instance names and numeric policy before printing
+public labels or running the XML editor. An XML or transport failure remains a
+failure; private module payloads are not exposed as diagnostic text.
