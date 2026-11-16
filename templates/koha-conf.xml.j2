@@ -86,10 +86,9 @@
       <vhost></vhost>
     </message_broker>
 
-  <background_jobs_worker>
-    <!-- Max simultaneous processes per worker -->
-    <max_processes>{{ koha_worker_max_processes }}</max_processes>
-  </background_jobs_worker>
+    <background_jobs_worker>
+      <max_processes>{{ koha_worker_max_processes }}</max_processes>
+    </background_jobs_worker>
 
 {% if koha_config_raw_extras is defined and koha_config_raw_extras %}
 {{ koha_config_raw_extras }}
