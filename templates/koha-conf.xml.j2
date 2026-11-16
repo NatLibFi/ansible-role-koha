@@ -90,6 +90,19 @@
       <max_processes>{{ koha_worker_max_processes }}</max_processes>
     </background_jobs_worker>
 
+    <dbtoolbox_plugin>
+      <!-- <destructive_features>allowed</destructive_features> -->
+      <!-- <destructive_features_limit_userids> ... how to make this host independent?</destructive_features_limit_userids> -->
+    </dbtoolbox_plugin>
+
+    <patron_data_disclosure_log>0</patron_data_disclosure_log>
+    <patron_data_disclosure_max_subjects>100</patron_data_disclosure_max_subjects>
+
+    <report_sql_max_statement_time_seconds>390</report_sql_max_statement_time_seconds>
+    <duplicate_running_reports_per_user_limit>1</duplicate_running_reports_per_user_limit>
+    <total_running_reports_per_user_limit>1</total_running_reports_per_user_limit>
+    <total_running_reports_per_instance_limit>1</total_running_reports_per_instance_limit>
+
 {% if koha_config_raw_extras is defined and koha_config_raw_extras %}
 {{ koha_config_raw_extras }}
 
