@@ -98,10 +98,10 @@
     <patron_data_disclosure_log>0</patron_data_disclosure_log>
     <patron_data_disclosure_max_subjects>100</patron_data_disclosure_max_subjects>
 
-    <report_sql_max_statement_time_seconds>390</report_sql_max_statement_time_seconds>
-    <duplicate_running_reports_per_user_limit>1</duplicate_running_reports_per_user_limit>
-    <total_running_reports_per_user_limit>1</total_running_reports_per_user_limit>
-    <total_running_reports_per_instance_limit>1</total_running_reports_per_instance_limit>
+    <report_sql_max_statement_time_seconds>{{ koha_report_sql_max_statement_time_seconds }}</report_sql_max_statement_time_seconds>
+    <duplicate_running_reports_per_user_limit>{{ koha_duplicate_running_reports_per_user_limit }}</duplicate_running_reports_per_user_limit>
+    <total_running_reports_per_user_limit>{{ koha_total_running_reports_per_user_limit }}</total_running_reports_per_user_limit>
+    <total_running_reports_per_instance_limit>{{ koha_total_running_reports_per_instance_limit }}</total_running_reports_per_instance_limit>
 
 {% if koha_config_raw_extras is defined and koha_config_raw_extras %}
 {{ koha_config_raw_extras }}

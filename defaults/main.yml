@@ -43,3 +43,10 @@ koha_sip_accounts:
     password: testpassword
     institution: testinstitution
 koha_sip_institutions: "{{ koha_sip_accounts | json_query('[*].institution') | unique }}"
+
+# Existing-instance maintenance policy, shared with the full XML template.
+koha_conf_directory: /etc/koha/sites
+koha_report_sql_max_statement_time_seconds: 390
+koha_duplicate_running_reports_per_user_limit: 1
+koha_total_running_reports_per_user_limit: 1
+koha_total_running_reports_per_instance_limit: 1

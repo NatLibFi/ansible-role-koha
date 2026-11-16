@@ -27,6 +27,29 @@ supports Elasticsearch as the search engine.
 * ```koha_override_monthly_crons``` - Whether to override monthly cronjobs
 * ```koha_override_custom_crons``` - Whether to override koha-instance custom cronjobs
 
+## Update existing Koha configuration limits
+
+The explicit `koha_conf` tag updates only `plack_workers` and the four report
+limits in existing `koha-conf.xml` files. It accepts a scalar or list in
+`koha_instance_name`, preserving each instance's database credentials, custom
+settings and other XML nodes. Missing configuration files and invalid XML fail;
+this maintenance entry point does not create instances or restart services.
+It is skipped during an ordinary untagged installation run.
+
+It requires `community.general.xml` on the controller and Python `lxml` on the
+target. Check mode predicts changes without writing. XML content and error
+details are censored because the files contain credentials; the requested
+non-secret policy is printed separately. Changed files have timestamped backups.
+
+The full template and targeted update share role defaults: a 390-second report
+SQL timeout, one duplicate report per user, one total report per user, and one
+report per Koha instance. The instance limit is not a server-wide semaphore
+across several Koha instances, and the report guard is a preflight check.
+
+```sh
+ansible-playbook site.yml -i inventory --tags koha_conf --check
+```
+
 ## License
 
 MIT

@@ -290,6 +290,13 @@
     mode: u=rw,g=r
   when: koha_custom_oai_pmh
 
+# Explicit maintenance entry point: update limits in existing instance configs.
+- name: Update only Koha configuration limits
+  import_tasks: koha-conf-limits.yml
+  tags:
+    - never
+    - koha_conf
+
 - name: Configure koha-conf.xml
   template:
     src: koha-conf.xml.j2
